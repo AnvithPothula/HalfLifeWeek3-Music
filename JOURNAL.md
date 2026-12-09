@@ -10,7 +10,7 @@
 
 | Week | Tier | Hours logged | Entries |
 | --- | --- | --- | --- |
-| Week 3 | Tier 1 | 14h | 3 |
+| Week 3 | Tier 1 | 10h | 3 |
 
 ## Contents
 
@@ -40,7 +40,7 @@ I spent a lot of the time on the schematic and thinking on what parts I should s
 
 ### 2026-10-25: I finished the PCB. Next session I will do all of the firmware and software stuff. Here is how the final PCB looks:
 
-**6h**
+**4h** _(6h logged, adjusted by a reviewer)_
 
 I finished the PCB. Next session I will do all of the firmware and software stuff. Here is how the final PCB looks:
 
@@ -72,7 +72,7 @@ After that, I ended the session with downloading the gerber files.
 
 ### 2026-10-25: Last session, I finished the PCB, so this session I wanted to add the software changes. The 2 changes I wanted to do was have one of my encoders change the octave, and the other add a modulation effec
 
-**5h**
+**3h** _(5h logged, adjusted by a reviewer)_
 
 Last session, I finished the PCB, so this session I wanted to add the software changes. The 2 changes I wanted to do was have one of my encoders change the octave, and the other add a modulation effect. The other change is that I wanted the neopixels to indicate what octave the keys were in, and also flash when a key was pressed.
 
