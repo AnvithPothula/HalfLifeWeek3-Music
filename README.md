@@ -6,6 +6,9 @@ I followed the guide to create the MIDI keypad. However, I made some changes. I 
 **3D Model / Final PCB Render:**
 ![Final PCB](pictures/Final-PCB-3D.png)
 
+**Finished version:**
+![Finished PCB](pictures/Finished-PCB.png)
+
 **Schematic:**
 ![Schematic](pictures/Schematic.png)
 

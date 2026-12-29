@@ -20,10 +20,11 @@ const int ENC2_B_PIN  = 43; // TX
 const int ENC2_SW_PIN = 44; // RX
 
 const int TOUCH_PINS[7] = {13, 12, 11, 10, 9, 8, 7}; // TOUCH1-7, GP13-7
-const uint8_t TOUCH_BASE_NOTES[7] = {60, 62, 64, 65, 67, 69, 71}; // C4-B4
+const uint8_t TOUCH_BASE_NOTES[7] = {65, 66, 67, 68, 69, 70, 71};
 
 Adafruit_NeoPixel pixels(NUM_LEDS, LED_PIN, NEO_GRB + NEO_KHZ800); // neopixels
 
+const uint32_t TOUCH_NOT_READY = 4194303; // the S3 gives this until the first scan is done
 uint32_t touchBase[7] = {0};
 int playing[7] = {-1, -1, -1, -1, -1, -1, -1}; // -1 = not playing
 
@@ -126,11 +127,16 @@ void setup() {
   delay(300);
   for (int i = 0; i < 7; i++) {
     uint64_t sum = 0;
-    for (int sample = 0; sample < 16; sample++) {
-      sum += touchRead(TOUCH_PINS[i]);
+    int samples = 0;
+    for (int tries = 0; tries < 100 && samples < 16; tries++) {
+      uint32_t rd = touchRead(TOUCH_PINS[i]);
+      if (rd != 0 && rd != TOUCH_NOT_READY) {
+        sum += rd;
+        samples++;
+      }
       delay(5);
     }
-    touchBase[i] = sum / 16;
+    touchBase[i] = (samples > 0) ? sum / samples : TOUCH_NOT_READY;
   }
 
   MIDI.begin();
@@ -181,7 +187,7 @@ void loop() {
   // scan keys
   for (int i = 0; i < 7; i++) {
     uint32_t rd = touchRead(TOUCH_PINS[i]);
-    bool touched = (rd > (touchBase[i] + (touchBase[i] / 4)));
+    bool touched = (rd != TOUCH_NOT_READY && rd > (touchBase[i] + (touchBase[i] / 4)));
 
     if (touched && playing[i] == -1) {
       int note = TOUCH_BASE_NOTES[i] + (octave * 12);
